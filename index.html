@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>WisataRate — Sistem Rating & Ulasan Wisata</title>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-img-wrap">
+            <!-- SLIDER -->
+            <div class="slider" id="headerSlider">
+                <div class="slide active">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80" alt="Bali">
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1580619305218-8423a7ef79b4?w=1200&q=80" alt="Borobudur">
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?w=1200&q=80" alt="Raja Ampat">
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=1200&q=80" alt="Bromo">
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=1200&q=80" alt="Labuan Bajo">
+                </div>
+            </div>
+
+            <!-- Navigasi panah -->
+            <button class="slider-btn slider-prev" onclick="moveSlide(-1)" aria-label="Previous">&#8249;</button>
+            <button class="slider-btn slider-next" onclick="moveSlide(1)" aria-label="Next">&#8250;</button>
+
+            <!-- Dots indikator -->
+            <div class="slider-dots" id="sliderDots">
+                <span class="dot active" onclick="goToSlide(0)"></span>
+                <span class="dot" onclick="goToSlide(1)"></span>
+                <span class="dot" onclick="goToSlide(2)"></span>
+                <span class="dot" onclick="goToSlide(3)"></span>
+                <span class="dot" onclick="goToSlide(4)"></span>
+            </div>
+
+            <div class="header-overlay"></div>
+            <div class="header-text">
+                <span class="header-badge">✦ Destinasi Terbaik Indonesia</span>
+                <h1>WisataRate</h1>
+                <p>Temukan, nilai, dan bagikan pengalaman wisata terbaikmu</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- STATISTIK SINGKAT -->
+    <section class="stats-bar">
+        <div class="stat-item">
+            <span class="stat-number" id="stat-destinasi">12</span>
+            <span class="stat-label">Destinasi</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-number" id="stat-ulasan">0</span>
+            <span class="stat-label">Ulasan</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-number" id="stat-rating">—</span>
+            <span class="stat-label">Rata-rata Rating</span>
+        </div>
+    </section>
+
+    <!-- DAFTAR DESTINASI WISATA -->
+    <section class="section">
+        <h2>Daftar Destinasi Wisata</h2>
+        <p class="section-sub">Pilih destinasi untuk memberikan ulasan</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Destinasi</th>
+                    <th>Kategori</th>
+                    <th>Lokasi</th>
+                    <th>Rating</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tabel-destinasi">
+                <tr>
+                    <td>1</td>
+                    <td><strong>Pantai Kuta</strong></td>
+                    <td><span class="badge badge-pantai">Pantai</span></td>
+                    <td>Bali</td>
+                    <td class="rating-cell" id="rating-1"><span class="stars">☆☆☆☆☆</span> <em>Belum ada</em></td>
+                    <td><button class="btn-ulasan" onclick="pilihDestinasi(1, 'Pantai Kuta')">+ Ulasan</button></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td><strong>Candi Borobudur</strong></td>
+                    <td><span class="badge badge-budaya">Budaya</span></td>
+                    <td>Jawa Tengah</td>
+                    <td class="rating-cell" id="rating-2"><span class="stars">☆☆☆☆☆</span> <em>Belum ada</em></td>
+                    <td><button class="btn-ulasan" onclick="pilihDestinasi(2, 'Candi Borobudur')">+ Ulasan</button></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td><strong>Raja Ampat</strong></td>
+                    <td><span class="badge badge-alam">Alam</span></td>
+                    <td>Papua Barat</td>
+                    <td class="rating-cell" id="rating-3"><span class="stars">☆☆☆☆☆</span> <em>Belum ada</em></td>
+                    <td><button class="btn-ulasan" onclick="pilihDestinasi(3, 'Raja Ampat')">+ Ulasan</button></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td><strong>Kawah Ijen</strong></td>
+                    <td><span class="badge badge-alam">Alam</span></td>
+                    <td>Jawa Timur</td>
+                    <td class="rating-cell" id="rating-4"><span class="stars">☆☆☆☆☆</span> <em>Belum ada</em></td>
+                    <td><button class="btn-ulasan" onclick="pilihDestinasi(4, 'Kawah Ijen')">+ Ulasan</button></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td><strong>Danau Toba</strong></td>
+                    <td><span class="badge badge-pantai">Danau</span></td>
+                    <td>Sumatera Utara</td>
+                    <td class="rating-cell" id="rating-5"><span class="stars">☆☆☆☆☆</span> <em>Belum ada</em></td>
+                    <td><button class="btn-ulasan" onclick="pilihDestinasi(5, 'Danau Toba')">+ Ulasan</button></td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td><strong>Prambanan</strong></td>
+                    <td><span class="badge badge-budaya">Budaya</span></td>
+                    <td>Yogyakarta</td>
+                    <td class="rating-cell" id="rating-6"><span class="stars">☆☆☆☆☆</span> <em>Belum ada</em></td>
+                    <td><button class="btn-ulasan" onclick="pilihDestinasi(6, 'Prambanan')">+ Ulasan</button></td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td><strong>Labuan Bajo</strong></td>
+                    <td><span class="badge badge-pantai">Pantai</span></td>
+                    <td>NTT</td>
+                    <td class="rating-cell" id="rating-7"><span class="stars">☆☆☆☆☆</span> <em>Belum ada</em></td>
+                    <td><button class="btn-ulasan" onclick="pilihDestinasi(7, 'Labuan Bajo')">+ Ulasan</button></td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td><strong>Taman Nasional Bromo</strong></td>
+                    <td><span class="badge badge-alam">Alam</span></td>
+                    <td>Jawa Timur</td>
+                    <td class="rating-cell" id="rating-8"><span class="stars">☆☆☆☆☆</span> <em>Belum ada</em></td>
+                    <td><button class="btn-ulasan" onclick="pilihDestinasi(8, 'Taman Nasional Bromo')">+ Ulasan</button></td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td><strong>Keraton Yogyakarta</strong></td>
+                    <td><span class="badge badge-budaya">Budaya</span></td>
+                    <td>Yogyakarta</td>
+                    <td class="rating-cell" id="rating-9"><span class="stars">☆☆☆☆☆</span> <em>Belum ada</em></td>
+                    <td><button class="btn-ulasan" onclick="pilihDestinasi(9, 'Keraton Yogyakarta')">+ Ulasan</button></td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td><strong>Pantai Pink</strong></td>
+                    <td><span class="badge badge-pantai">Pantai</span></td>
+                    <td>Lombok</td>
+                    <td class="rating-cell" id="rating-10"><span class="stars">☆☆☆☆☆</span> <em>Belum ada</em></td>
+                    <td><button class="btn-ulasan" onclick="pilihDestinasi(10, 'Pantai Pink')">+ Ulasan</button></td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td><strong>Tana Toraja</strong></td>
+                    <td><span class="badge badge-budaya">Budaya</span></td>
+                    <td>Sulawesi Selatan</td>
+                    <td class="rating-cell" id="rating-11"><span class="stars">☆☆☆☆☆</span> <em>Belum ada</em></td>
+                    <td><button class="btn-ulasan" onclick="pilihDestinasi(11, 'Tana Toraja')">+ Ulasan</button></td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td><strong>Gili Trawangan</strong></td>
+                    <td><span class="badge badge-pantai">Pantai</span></td>
+                    <td>Lombok</td>
+                    <td class="rating-cell" id="rating-12"><span class="stars">☆☆☆☆☆</span> <em>Belum ada</em></td>
+                    <td><button class="btn-ulasan" onclick="pilihDestinasi(12, 'Gili Trawangan')">+ Ulasan</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- FORM ULASAN -->
+    <section class="section form-section" id="form-ulasan">
+        <h2>Berikan Ulasan</h2>
+        <p class="section-sub">Bagikan pengalamanmu berwisata</p>
+
+        <form name="formUlasan" onsubmit="submitUlasan(event)">
+
+            <div class="form-group">
+                <label for="nama_input">Nama Wisatawan</label>
+                <input type="text" id="nama_input" name="nama" placeholder="Contoh: Andi Pratama" required>
+            </div>
+
+            <div class="form-group">
+                <label for="destinasi_select">Destinasi Wisata</label>
+                <select id="destinasi_select" name="destinasi" required>
+                    <option value="">-- Pilih Destinasi --</option>
+                    <option value="1">Pantai Kuta</option>
+                    <option value="2">Candi Borobudur</option>
+                    <option value="3">Raja Ampat</option>
+                    <option value="4">Kawah Ijen</option>
+                    <option value="5">Danau Toba</option>
+                    <option value="6">Prambanan</option>
+                    <option value="7">Labuan Bajo</option>
+                    <option value="8">Taman Nasional Bromo</option>
+                    <option value="9">Keraton Yogyakarta</option>
+                    <option value="10">Pantai Pink</option>
+                    <option value="11">Tana Toraja</option>
+                    <option value="12">Gili Trawangan</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Rating</label>
+                <div class="star-rating" id="star-rating">
+                    <span class="star" data-val="1" onclick="setRating(1)">★</span>
+                    <span class="star" data-val="2" onclick="setRating(2)">★</span>
+                    <span class="star" data-val="3" onclick="setRating(3)">★</span>
+                    <span class="star" data-val="4" onclick="setRating(4)">★</span>
+                    <span class="star" data-val="5" onclick="setRating(5)">★</span>
+                </div>
+                <span id="rating-label" class="rating-label">Belum dipilih</span>
+                <input type="hidden" id="rating_value" name="rating" value="0">
+            </div>
+
+            <div class="form-group">
+                <label for="komentar_input">Komentar / Ulasan</label>
+                <textarea id="komentar_input" name="komentar" rows="4" placeholder="Ceritakan pengalamanmu di destinasi ini..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="tanggal_input">Tanggal Kunjungan</label>
+                <input type="date" id="tanggal_input" name="tanggal" required>
+            </div>
+
+            <button type="submit" class="btn-submit">Kirim Ulasan ✦</button>
+        </form>
+    </section>
+
+    <!-- DAFTAR ULASAN -->
+    <section class="section" id="section-ulasan-list">
+        <h2>Ulasan Pengunjung</h2>
+        <p class="section-sub">Apa kata para wisatawan?</p>
+        <div id="ulasan-list">
+            <div class="empty-state">
+                <span>🗺️</span>
+                <p>Belum ada ulasan. Jadilah yang pertama!</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script src="scripts.js"></script>
+</body>
+</html>
